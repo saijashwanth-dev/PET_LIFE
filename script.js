@@ -47,6 +47,8 @@ function showDues(list) {
     const next = getNextDue(item.last, item.gap);
     const li = document.createElement("li");
     li.textContent = `${item.name}: ${next.toDateString()} (${getStatus(getDaysLeft(next))})`;
+    const days = getDaysLeft(next);
+    li.className = days < 0 ? "overdue" : days <= 30 ? "soon" : "ok";
     ul.appendChild(li);
   });
 }
