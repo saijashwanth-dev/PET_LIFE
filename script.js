@@ -36,21 +36,33 @@ function getStatus(days) {
 }
 
 const treatments = [
-  { name: "Vaccine", last: new Date(2026, 2, 10), gap: 12 },
-  { name: "Deworming", last: new Date(2026, 9, 5), gap: 3 },
-  { name: "Tick/flea", last: new Date(2026, 10, 15), gap: 1 }
+  { name: "Vaccine", due: new Date(2027, 2, 10) },
+  { name: "Deworming", due: new Date(2027, 0, 5) },
+  { name: "Tick/flea", due: new Date(2026, 11, 15) }
 ];
 
 function showDues(list) {
   const ul = document.querySelector("#dues");
+  ul.replaceChildren();
   list.forEach((item) => {
-    const next = getNextDue(item.last, item.gap);
+    const next = item.due;
     const li = document.createElement("li");
-    li.textContent = `${item.name}: ${next.toDateString()} (${getStatus(getDaysLeft(next))})`;
     const days = getDaysLeft(next);
+    li.textContent = `${item.name}: ${next.toDateString()} (${getStatus(days)})`;
     li.className = days < 0 ? "overdue" : days <= 30 ? "soon" : "ok";
     ul.appendChild(li);
   });
 }
 
 showDues(treatments);
+
+document.querySelector("#treatment-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.querySelector("#name").value;
+  const due = new Date(document.querySelector("#last").value + "T00:00");
+  treatments.push({ name, due });
+  showDues(treatments);
+  event.target.reset();
+});
+
