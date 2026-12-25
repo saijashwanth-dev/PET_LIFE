@@ -28,9 +28,6 @@ function getDaysLeft(dueDate) {
   return Math.round((dueDate - today) / msPerDay);
 }
 
-const lastVaccine = new Date(2026, 2, 10);
-const nextVaccine = getNextDue(lastVaccine, 12);
-
 function getStatus(days) {
   if (days < 0) return `Overdue by ${-days} days`;
   if (days === 0) return "Due today";
@@ -38,5 +35,20 @@ function getStatus(days) {
   return `${days} days left`;
 }
 
-document.querySelector("#vaccine").textContent =
-  `Next vaccine: ${nextVaccine.toDateString()} (${getStatus(getDaysLeft(nextVaccine))})`;
+const treatments = [
+  { name: "Vaccine", last: new Date(2026, 2, 10), gap: 12 },
+  { name: "Deworming", last: new Date(2026, 9, 5), gap: 3 },
+  { name: "Tick/flea", last: new Date(2026, 10, 15), gap: 1 }
+];
+
+function showDues(list) {
+  const ul = document.querySelector("#dues");
+  list.forEach((item) => {
+    const next = getNextDue(item.last, item.gap);
+    const li = document.createElement("li");
+    li.textContent = `${item.name}: ${next.toDateString()} (${getStatus(getDaysLeft(next))})`;
+    ul.appendChild(li);
+  });
+}
+
+showDues(treatments);
