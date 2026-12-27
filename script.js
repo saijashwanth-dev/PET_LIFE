@@ -35,7 +35,11 @@ function getStatus(days) {
   return `${days} days left`;
 }
 
-const treatments = [
+const saved = JSON.parse(localStorage.getItem("treatments"));
+
+const treatments = saved
+  ? saved.map((item) => ({ name: item.name, due: new Date(item.due) }))
+  : [
   { name: "Vaccine", due: new Date(2027, 2, 10) },
   { name: "Deworming", due: new Date(2027, 0, 5) },
   { name: "Tick/flea", due: new Date(2026, 11, 15) }
@@ -60,9 +64,9 @@ document.querySelector("#treatment-form").addEventListener("submit", (event) => 
   event.preventDefault();
 
   const name = document.querySelector("#name").value;
-  const due = new Date(document.querySelector("#last").value + "T00:00");
+  const due = new Date(document.querySelector("#due").value + "T00:00");
   treatments.push({ name, due });
-  showDues(treatments);
+  localStorage.setItem("treatments", JSON.stringify(treatments));
   event.target.reset();
 });
 
