@@ -40,10 +40,10 @@ const saved = JSON.parse(localStorage.getItem("treatments"));
 const treatments = saved
   ? saved.map((item) => ({ name: item.name, due: new Date(item.due) }))
   : [
-  { name: "Vaccine", due: new Date(2027, 2, 10) },
-  { name: "Deworming", due: new Date(2027, 0, 5) },
-  { name: "Tick/flea", due: new Date(2026, 11, 15) }
-];
+    { name: "Vaccine", due: new Date(2027, 2, 10) },
+    { name: "Deworming", due: new Date(2027, 0, 5) },
+    { name: "Tick/flea", due: new Date(2026, 11, 15) }
+  ];
 
 function showDues(list) {
   const ul = document.querySelector("#dues");
@@ -65,17 +65,17 @@ function showDues(list) {
     });
 
     const doneButton = document.createElement("button");
-doneButton.textContent = "Done";
-doneButton.addEventListener("click", () => {
-  completed.push({ name: item.name, doneOn: new Date().toDateString() });
-  list.splice(index, 1);
-  localStorage.setItem("completed", JSON.stringify(completed));
-  localStorage.setItem("treatments", JSON.stringify(list));
-  showDues(list);
-  showCompleted();
-});
+    doneButton.textContent = "Done";
+    doneButton.addEventListener("click", () => {
+      completed.push({ name: item.name, doneOn: new Date().toDateString() });
+      list.splice(index, 1);
+      localStorage.setItem("completed", JSON.stringify(completed));
+      localStorage.setItem("treatments", JSON.stringify(list));
+      showDues(list);
+      showCompleted();
+    });
 
-li.append(" ", doneButton, " ", button);
+    li.append(" ", doneButton, " ", button);
     ul.appendChild(li);
   });
 }
