@@ -48,12 +48,34 @@ const treatments = saved
 function showDues(list) {
   const ul = document.querySelector("#dues");
   ul.replaceChildren();
-  list.forEach((item) => {
+  list.forEach((item, index) => {
     const next = item.due;
     const li = document.createElement("li");
     const days = getDaysLeft(next);
     li.textContent = `${item.name}: ${next.toDateString()} (${getStatus(days)})`;
     li.className = days < 0 ? "overdue" : days <= 30 ? "soon" : "ok";
+
+    const button = document.createElement("button");
+    button.textContent = "Delete";
+    button.addEventListener("click", () => {
+      if (!confirm(`Delete ${item.name}?`)) return;
+      list.splice(index, 1);
+      localStorage.setItem("treatments", JSON.stringify(list));
+      showDues(list);
+    });
+
+    const doneButton = document.createElement("button");
+doneButton.textContent = "Done";
+doneButton.addEventListener("click", () => {
+  completed.push({ name: item.name, doneOn: new Date().toDateString() });
+  list.splice(index, 1);
+  localStorage.setItem("completed", JSON.stringify(completed));
+  localStorage.setItem("treatments", JSON.stringify(list));
+  showDues(list);
+  showCompleted();
+});
+
+li.append(" ", doneButton, " ", button);
     ul.appendChild(li);
   });
 }
@@ -65,8 +87,23 @@ document.querySelector("#treatment-form").addEventListener("submit", (event) => 
 
   const name = document.querySelector("#name").value;
   const due = new Date(document.querySelector("#due").value + "T00:00");
+
   treatments.push({ name, due });
   localStorage.setItem("treatments", JSON.stringify(treatments));
+  showDues(treatments);
   event.target.reset();
 });
 
+const completed = JSON.parse(localStorage.getItem("completed")) || [];
+
+function showCompleted() {
+  const ul = document.querySelector("#completed");
+  ul.replaceChildren();
+  completed.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.name}: done on ${item.doneOn}`;
+    ul.appendChild(li);
+  });
+}
+
+showCompleted();

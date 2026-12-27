@@ -1,3 +1,5 @@
 .overdue { color: red; }
 .soon { color: darkorange; }
 .ok { color: green; }
+summary { cursor: pointer; font-weight: bold; }
+label { display: block; margin: 8px 0; }
