@@ -31,6 +31,49 @@
     <summary>Completed treatments</summary>
     <ul id="completed"></ul>
     </details>
+    <details>
+    <summary>Daily health log</summary>
+    <form id="log-form">
+        <label>Date <input id="log-date" type="date" required></label>
+        <label>Food (grams) <input id="log-food" type="number" min="0"></label>
+        <label>Water (ml) <input id="log-water" type="number" min="0"></label>
+        <label>Weight (kg) <input id="log-weight" type="number" min="0" step="0.1"></label>
+
+        <label>Appetite
+            <select id="log-appetite">
+                <option value="">Not noted</option>
+                <option>Low</option>
+                <option>Normal</option>
+                <option>High</option>
+            </select>
+        </label>
+        <label>Energy
+            <select id="log-energy">
+                <option value="">Not noted</option>
+                <option>Low</option>
+                <option>Normal</option>
+                <option>High</option>
+            </select>
+        </label>
+        <label>Stool
+            <select id="log-stool">
+                <option value="">Not noted</option>
+                <option>Normal</option>
+                <option>Unusual</option>
+            </select>
+        </label>
+        <label>Urination
+            <select id="log-urination">
+                <option value="">Not noted</option>
+                <option>Normal</option>
+                <option>Unusual</option>
+            </select>
+        </label>
+
+        <label>Notes <textarea id="log-notes" rows="3"></textarea></label>
+        <button>Save log</button>
+    </form>
+</details>
     <script src="script.js"></script>
 </body>
 </html>

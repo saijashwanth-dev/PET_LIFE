@@ -107,3 +107,34 @@ function showCompleted() {
 }
 
 showCompleted();
+
+const logs = JSON.parse(localStorage.getItem("logs")) || [];
+const logFields = ["date", "food", "water", "weight", "appetite", "energy", "stool", "urination", "notes"];
+
+function setToday() {
+  document.querySelector("#log-date").value = new Date().toLocaleDateString("en-CA");
+}
+
+document.querySelector("#log-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const entry = {};
+  logFields.forEach((field) => {
+    entry[field] = document.querySelector(`#log-${field}`).value;
+  });
+
+  const index = logs.findIndex((log) => log.date === entry.date);
+  if (index === -1) {
+    logs.push(entry);
+  } else {
+    if (!confirm("A log for this date exists. Replace it?")) return;
+    logs[index] = entry;
+  }
+
+  localStorage.setItem("logs", JSON.stringify(logs));
+  event.target.reset();
+  setToday();
+  alert("Log saved");
+});
+
+setToday();
