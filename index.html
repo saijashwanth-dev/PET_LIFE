@@ -74,6 +74,23 @@
         <button>Save log</button>
     </form>
 </details>
+    <details>
+    <summary>Daily log report</summary>
+    <p id="report-empty">No logs yet. Save one first.</p>
+    <div id="report">
+        <div class="stack">
+            <div id="report-card">
+                <h3 id="report-date"></h3>
+                <dl id="report-details"></dl>
+            </div>
+        </div>
+        <div class="report-nav">
+            <button type="button" id="older">‹ Older</button>
+            <span id="report-count"></span>
+            <button type="button" id="newer">Newer ›</button>
+        </div>
+    </div>
+</details>
     <script src="script.js"></script>
 </body>
 </html>

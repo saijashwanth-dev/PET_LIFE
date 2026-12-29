@@ -56,3 +56,24 @@ select, textarea {
   padding: 8px;
   margin-top: 4px;
 }
+.stack { position: relative; isolation: isolate; margin: 12px 0 24px; }
+.stack::before, .stack::after {
+  content: ""; position: absolute; inset: 0;
+  background: #dbe1ea; border-radius: 12px;
+}
+.stack::before { z-index: -1; transform: translateY(6px) scale(0.97); }
+.stack::after { z-index: -2; transform: translateY(12px) scale(0.94); }
+
+#report-card { position: relative; background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+#report-card h3 { margin-top: 0; }
+#report-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+#report-details dt { font-weight: bold; }
+#report-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.report-nav { display: flex; justify-content: space-between; align-items: center; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+.from-right { animation: from-right 0.3s ease; }
+.from-left { animation: from-left 0.3s ease; }
+@keyframes from-right { from { transform: translateX(60px); opacity: 0; } }
+@keyframes from-left { from { transform: translateX(-60px); opacity: 0; } }

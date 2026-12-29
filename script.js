@@ -138,3 +138,52 @@ document.querySelector("#log-form").addEventListener("submit", (event) => {
 });
 
 setToday();
+const labels = { food: "Food (g)", water: "Water (ml)", weight: "Weight (kg)", appetite: "Appetite",
+  energy: "Energy", stool: "Stool", urination: "Urination", notes: "Notes" };
+let reportLogs = [];
+let current = 0;
+
+function showCard(animation) {
+  const log = reportLogs[current];
+  document.querySelector("#report-date").textContent = new Date(log.date + "T00:00").toDateString();
+
+  const list = document.querySelector("#report-details");
+  list.replaceChildren();
+  Object.entries(labels).forEach(([field, label]) => {
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = log[field] || "—";
+    list.append(dt, dd);
+  });
+
+  document.querySelector("#report-count").textContent = `${current + 1} of ${reportLogs.length}`;
+  document.querySelector("#older").disabled = current === 0;
+  document.querySelector("#newer").disabled = current === reportLogs.length - 1;
+
+  const card = document.querySelector("#report-card");
+  card.className = "";
+  if (animation) {
+    void card.offsetWidth; // lets the animation restart
+    card.className = animation;
+  }
+}
+
+function showLogs() {
+  reportLogs = [...logs].sort((a, b) => a.date.localeCompare(b.date));
+  current = reportLogs.length - 1;
+  document.querySelector("#report-empty").hidden = reportLogs.length > 0;
+  document.querySelector("#report").hidden = reportLogs.length === 0;
+  if (reportLogs.length) showCard();
+}
+
+document.querySelector("#older").addEventListener("click", () => {
+  current--;
+  showCard("from-left");
+});
+document.querySelector("#newer").addEventListener("click", () => {
+  current++;
+  showCard("from-right");
+});
+
+showLogs();
