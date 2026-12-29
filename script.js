@@ -133,6 +133,7 @@ document.querySelector("#log-form").addEventListener("submit", (event) => {
 
   localStorage.setItem("logs", JSON.stringify(logs));
   showLogs();
+  showWeightChart();
   event.target.reset();
   setToday();
   alert("Log saved");
@@ -147,6 +148,8 @@ let current = 0;
 function showCard(animation) {
   const log = reportLogs[current];
   document.querySelector("#report-date").textContent = new Date(log.date + "T00:00").toDateString();
+    document.querySelector("#report-jump").value = log.date;
+  document.querySelector("#report-msg").textContent = "";
 
   const list = document.querySelector("#report-details");
   list.replaceChildren();
@@ -188,3 +191,73 @@ document.querySelector("#newer").addEventListener("click", () => {
 });
 
 showLogs();
+let weightChart;
+
+function showWeightChart() {
+  const points = logs
+    .filter((log) => log.weight && matchesFilter(log.date))    
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  document.querySelector("#chart-empty").hidden = points.length > 0;
+  document.querySelector("#chart-box").hidden = points.length === 0;
+
+  if (weightChart) weightChart.destroy();
+  if (points.length === 0) return;
+
+  weightChart = new Chart(document.querySelector("#weight-chart"), {
+    type: "line",
+    data: {
+      labels: points.map((log) => log.date),
+      datasets: [{
+        label: "Weight (kg)",
+        data: points.map((log) => Number(log.weight)),
+        borderColor: "#2563eb",
+        backgroundColor: "#2563eb"
+      }]
+    }
+  });
+}
+
+showWeightChart();
+// Report: jump to the picked date
+document.querySelector("#report-jump").addEventListener("change", (event) => {
+  const picked = event.target.value;
+  if (!picked) return;
+
+  const index = reportLogs.findIndex((log) => log.date === picked);
+  if (index === -1) {
+    document.querySelector("#report-msg").textContent = "No log for that date.";
+    return;
+  }
+
+  const direction = index < current ? "from-left" : "from-right";
+  current = index;
+  showCard(direction);
+});
+
+// Chart: should this date be shown?
+function matchesFilter(date) {
+  const mode = document.querySelector("#chart-mode").value;
+  if (mode === "all") return true;
+
+  if (mode === "range") {
+    const from = document.querySelector("#chart-from").value;
+    const to = document.querySelector("#chart-to").value;
+    return (!from || date >= from) && (!to || date <= to);
+  }
+
+  return date.startsWith(document.querySelector(`#chart-${mode}`).value);
+}
+
+// Chart: show the right inputs, then redraw
+function updateFilters() {
+  const mode = document.querySelector("#chart-mode").value;
+  document.querySelectorAll(".chart-filter").forEach((label) => {
+    label.hidden = label.dataset.mode !== mode;
+  });
+  showWeightChart();
+}
+
+document.querySelectorAll("#chart-mode, .chart-filter input").forEach((element) => {
+  element.addEventListener("input", updateFilters);
+});

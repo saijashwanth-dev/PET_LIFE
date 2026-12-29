@@ -78,6 +78,8 @@
     <summary>Daily log report</summary>
     <p id="report-empty">No logs yet. Save one first.</p>
     <div id="report">
+        <label>Jump to date <input id="report-jump" type="date"></label>
+            <p id="report-msg"></p>
         <div class="stack">
             <div id="report-card">
                 <h3 id="report-date"></h3>
@@ -91,6 +93,28 @@
         </div>
     </div>
 </details>
-    <script src="script.js"></script>
+<details>
+    <summary>Weight chart</summary>
+    <label>Show
+    <select id="chart-mode">
+        <option value="all">All logs</option>
+        <option value="day">One day</option>
+        <option value="month">One month</option>
+        <option value="year">One year</option>
+        <option value="range">Custom range</option>
+    </select>
+</label>
+<label class="chart-filter" data-mode="day" hidden>Day <input id="chart-day" type="date"></label>
+<label class="chart-filter" data-mode="month" hidden>Month <input id="chart-month" type="month"></label>
+<label class="chart-filter" data-mode="year" hidden>Year <input id="chart-year" type="number" placeholder="2026"></label>
+<label class="chart-filter" data-mode="range" hidden>From <input id="chart-from" type="date"></label>
+<label class="chart-filter" data-mode="range" hidden>To <input id="chart-to" type="date"></label>
+    <p id="chart-empty">No weight logged yet.</p>
+    <div id="chart-box">
+        <canvas id="weight-chart"></canvas>
+    </div>
+</details>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="script.js" ></script>
 </body>
 </html>

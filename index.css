@@ -77,3 +77,5 @@ button:disabled { opacity: 0.4; cursor: default; }
 .from-left { animation: from-left 0.3s ease; }
 @keyframes from-right { from { transform: translateX(60px); opacity: 0; } }
 @keyframes from-left { from { transform: translateX(-60px); opacity: 0; } }
+#chart-box { position:relative; }
+[hidden] { display: none !important; }
