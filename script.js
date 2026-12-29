@@ -132,6 +132,7 @@ document.querySelector("#log-form").addEventListener("submit", (event) => {
   }
 
   localStorage.setItem("logs", JSON.stringify(logs));
+  showLogs();
   event.target.reset();
   setToday();
   alert("Log saved");
