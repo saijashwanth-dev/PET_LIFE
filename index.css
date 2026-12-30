@@ -78,4 +78,5 @@ button:disabled { opacity: 0.4; cursor: default; }
 @keyframes from-right { from { transform: translateX(60px); opacity: 0; } }
 @keyframes from-left { from { transform: translateX(-60px); opacity: 0; } }
 #chart-box { position:relative; }
+.report-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
 [hidden] { display: none !important; }

@@ -264,3 +264,26 @@ function updateFilters() {
 
 document.querySelectorAll("#chart-metric, #chart-mode, .chart-filter input").forEach((element) => {  element.addEventListener("input", updateFilters);
 });
+// Edit: copy the shown log back into the form
+document.querySelector("#edit-log").addEventListener("click", () => {
+  const log = reportLogs[current];
+  logFields.forEach((field) => {
+    document.querySelector(`#log-${field}`).value = log[field] || "";
+  });
+
+  const form = document.querySelector("#log-form");
+  form.closest("details").open = true;
+  form.scrollIntoView({ behavior: "smooth" });
+});
+
+// Delete: remove the shown log
+document.querySelector("#delete-log").addEventListener("click", () => {
+  const log = reportLogs[current];
+  if (!confirm(`Delete the log for ${log.date}?`)) return;
+
+  const index = logs.findIndex((item) => item.date === log.date);
+  logs.splice(index, 1);
+  localStorage.setItem("logs", JSON.stringify(logs));
+  showLogs();
+  showChart();
+});
