@@ -94,7 +94,14 @@
     </div>
 </details>
 <details>
-    <summary>Weight chart</summary>
+    <summary>Charts</summary>
+    <label>Chart
+    <select id="chart-metric">
+        <option value="weight">Weight (kg)</option>
+        <option value="food">Food (g)</option>
+        <option value="water">Water (ml)</option>
+    </select>
+</label>
     <label>Show
     <select id="chart-mode">
         <option value="all">All logs</option>
@@ -109,7 +116,7 @@
 <label class="chart-filter" data-mode="year" hidden>Year <input id="chart-year" type="number" placeholder="2026"></label>
 <label class="chart-filter" data-mode="range" hidden>From <input id="chart-from" type="date"></label>
 <label class="chart-filter" data-mode="range" hidden>To <input id="chart-to" type="date"></label>
-    <p id="chart-empty">No weight logged yet.</p>
+    <p id="chart-empty">Nothing logged for this view.</p>
     <div id="chart-box">
         <canvas id="weight-chart"></canvas>
     </div>

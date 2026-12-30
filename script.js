@@ -133,7 +133,7 @@ document.querySelector("#log-form").addEventListener("submit", (event) => {
 
   localStorage.setItem("logs", JSON.stringify(logs));
   showLogs();
-  showWeightChart();
+  showChart();
   event.target.reset();
   setToday();
   alert("Log saved");
@@ -193,9 +193,13 @@ document.querySelector("#newer").addEventListener("click", () => {
 showLogs();
 let weightChart;
 
-function showWeightChart() {
+function showChart() {
+  const select = document.querySelector("#chart-metric");
+  const metric = select.value;
+  const title = select.options[select.selectedIndex].text;
+
   const points = logs
-    .filter((log) => log.weight && matchesFilter(log.date))    
+    .filter((log) => log[metric] && matchesFilter(log.date))
     .sort((a, b) => a.date.localeCompare(b.date));
 
   document.querySelector("#chart-empty").hidden = points.length > 0;
@@ -205,12 +209,12 @@ function showWeightChart() {
   if (points.length === 0) return;
 
   weightChart = new Chart(document.querySelector("#weight-chart"), {
-    type: "line",
+    type: metric === "weight" ? "line" : "bar",
     data: {
       labels: points.map((log) => log.date),
       datasets: [{
-        label: "Weight (kg)",
-        data: points.map((log) => Number(log.weight)),
+        label: title,
+        data: points.map((log) => Number(log[metric])),
         borderColor: "#2563eb",
         backgroundColor: "#2563eb"
       }]
@@ -218,7 +222,7 @@ function showWeightChart() {
   });
 }
 
-showWeightChart();
+showChart();
 // Report: jump to the picked date
 document.querySelector("#report-jump").addEventListener("change", (event) => {
   const picked = event.target.value;
@@ -255,9 +259,8 @@ function updateFilters() {
   document.querySelectorAll(".chart-filter").forEach((label) => {
     label.hidden = label.dataset.mode !== mode;
   });
-  showWeightChart();
+  showChart();
 }
 
-document.querySelectorAll("#chart-mode, .chart-filter input").forEach((element) => {
-  element.addEventListener("input", updateFilters);
+document.querySelectorAll("#chart-metric, #chart-mode, .chart-filter input").forEach((element) => {  element.addEventListener("input", updateFilters);
 });
